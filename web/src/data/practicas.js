@@ -599,6 +599,45 @@ export const MATERIAL_CLASE = [
     ],
   },
   {
+    id: 'guia-agente',
+    titulo: 'Guía paso a paso · Tu chatbot con LangChain',
+    subtitulo: 'De un agente en la terminal a un chat en internet, con backend y frontend',
+    estado: 'disponible',
+    tipo: 'Guía',
+    extension: '10 capítulos',
+    resumen:
+      'Guía para seguir sin ayuda de ninguna IA: crear el proyecto, programar un agente de LangChain con instrucciones y memoria, exponerlo como API con FastAPI, construir una página de chat, probarlo en local, compartirlo con ngrok, empaquetarlo con Docker y desplegarlo en Render con una URL permanente. Explica cómo proteger tu clave de OpenAI y tu saldo. Incluye el proyecto final para comparar.',
+    objetivos: [
+      'Crear un agente con LangChain (modelo, instrucciones y memoria por conversación) y probarlo en la terminal.',
+      'Exponer el agente como una API (backend con FastAPI) y conectarlo a una página de chat (frontend).',
+      'Guardar la clave de OpenAI de forma segura y limitar el gasto con topes de mensajes.',
+      'Compartir el chatbot con ngrok, empaquetarlo con Docker y desplegarlo en Render.',
+    ],
+    temas: ['LangChain', 'Agentes', 'FastAPI', 'Chatbot', 'Docker', 'Render'],
+    documento: null,
+    descargas: [
+      {
+        etiqueta: 'Guía completa (.zip)',
+        detalle:
+          'Los 10 capítulos en Markdown y el proyecto_final completo (backend, frontend y Dockerfile) para comparar. Empieza por el README.md',
+        archivo: 'material/guia-agente/Guia_Agente_LangChain.zip',
+        nombre: 'Guia_Agente_LangChain.zip',
+        tipo: 'ZIP',
+        peso: '42 KB',
+        destacado: true,
+      },
+      {
+        etiqueta: 'Leer la guía en GitHub',
+        detalle: 'Se lee directo en el navegador, con los capítulos enlazados entre sí',
+        archivo: `https://github.com/${REPO}/tree/main/Guia_Agente_LangChain`,
+        tipo: 'GITHUB',
+        peso: 'en línea',
+        externo: true,
+        destacado: true,
+      },
+    ],
+  },
+  {
     id: 'cuadernos',
     titulo: 'Cuadernos de Colab',
     subtitulo: 'Material de apoyo para practicar',
