@@ -231,7 +231,7 @@ export const MATERIAL_CLASE = [
     ],
     temas: ['IA', 'LLM', 'Tokens', 'Embeddings', 'Atención', 'Transformers', 'TF-IDF', 'OpenAI'],
     documento: {
-      src: 'material/sesion1/Sesion1_Fundamentos_IA_y_LLM.pdf',
+      src: 'material/sesion1/Sesion1_Fundamentos_IA_y_LLM_CERTUS.pdf',
       paginas: 41,
       peso: '3.0 MB',
     },
@@ -239,8 +239,8 @@ export const MATERIAL_CLASE = [
       {
         etiqueta: 'Presentación en PDF',
         detalle: 'Las 41 diapositivas de la sesión',
-        archivo: 'material/sesion1/Sesion1_Fundamentos_IA_y_LLM.pdf',
-        nombre: 'Sesion1_Fundamentos_IA_y_LLM.pdf',
+        archivo: 'material/sesion1/Sesion1_Fundamentos_IA_y_LLM_CERTUS.pdf',
+        nombre: 'Sesion1_Fundamentos_IA_y_LLM_CERTUS.pdf',
         tipo: 'PDF',
         peso: '3.0 MB',
         destacado: true,
