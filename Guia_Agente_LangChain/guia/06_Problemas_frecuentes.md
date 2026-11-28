@@ -1,4 +1,4 @@
-# Capítulo 9 · Problemas frecuentes
+# Capítulo 6 · Problemas frecuentes
 
 Busca tu mensaje de error en la tabla. Si no aparece, lee la **última línea** del error en rojo: casi siempre dice qué falta.
 
