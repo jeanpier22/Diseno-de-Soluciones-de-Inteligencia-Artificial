@@ -219,7 +219,7 @@ export const MATERIAL_CLASE = [
     subtitulo: 'Tema 1 · De la IA a los LLM: tokens, embeddings y atención',
     estado: 'disponible',
     tipo: 'Presentación',
-    extension: '42 diapositivas',
+    extension: '41 diapositivas',
     resumen:
       'Recorrido desde qué es la inteligencia artificial hasta cómo funcionan los modelos de lenguaje: aprendizaje automático, tokens, representación de palabras con one-hot y embeddings, el mecanismo de atención y los transformers, los tipos de modelos de lenguaje, el nacimiento de GPT y los parámetros de generación (temperatura, top-p y top-k). Incluye un cuaderno de Colab para comparar TF-IDF con embeddings y las herramientas de la clase.',
     objetivos: [
@@ -232,17 +232,17 @@ export const MATERIAL_CLASE = [
     temas: ['IA', 'LLM', 'Tokens', 'Embeddings', 'Atención', 'Transformers', 'TF-IDF', 'OpenAI'],
     documento: {
       src: 'material/sesion1/Sesion1_Fundamentos_IA_y_LLM.pdf',
-      paginas: 42,
-      peso: '3.8 MB',
+      paginas: 41,
+      peso: '3.0 MB',
     },
     descargas: [
       {
         etiqueta: 'Presentación en PDF',
-        detalle: 'Las 42 diapositivas de la sesión',
+        detalle: 'Las 41 diapositivas de la sesión',
         archivo: 'material/sesion1/Sesion1_Fundamentos_IA_y_LLM.pdf',
         nombre: 'Sesion1_Fundamentos_IA_y_LLM.pdf',
         tipo: 'PDF',
-        peso: '3.8 MB',
+        peso: '3.0 MB',
         destacado: true,
       },
       {
