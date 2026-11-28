@@ -45,7 +45,7 @@ ngrok config add-authtoken TU_TOKEN_AQUI
 
 ✅ **Deberías ver:** `Authtoken saved to configuration file...`
 
-> 🔒 **El token de ngrok también es secreto**, como tu clave de OpenAI. No lo subas a GitHub ni lo compartas.
+> 🔒 **El token de ngrok también es secreto**, como tu clave de OpenAI. No lo compartas con nadie.
 
 ---
 
@@ -102,6 +102,19 @@ Cuando termines, en la terminal de ngrok presiona `Ctrl` + `C`. Así tu chatbot 
 
 ## ✔️ Fin del Capítulo 5
 
-Ya sabes compartir tu chatbot de forma temporal. Para algo **permanente**, hay que empaquetarlo y subirlo a un servidor. Primero: Docker.
+🎓 **¡Lo lograste!** Recorriste el camino completo de una aplicación con IA generativa:
 
-👉 **Siguiente:** [Capítulo 6 · Empaquetar con Docker](06_Empaquetar_con_Docker.md)
+```
+ Clave OpenAI → Agente LangChain (prompt + memoria) → API (FastAPI) → Chat web (frontend)
+      → Pruebas en local → ngrok (otro dispositivo)
+```
+
+**Siguientes pasos** (para llevar el chatbot más lejos):
+
+1. **Herramientas:** dale a `tools=[]` funciones de Python (consultar el clima, una base de datos, tus propios documentos) y tu chatbot pasará a ser un **agente** de verdad.
+2. **Streaming:** que la respuesta aparezca palabra por palabra, como ChatGPT.
+3. **Memoria permanente:** guardar las conversaciones en una base de datos en lugar de la RAM (hoy se borran al apagar la API).
+4. **RAG:** que responda usando tus propios PDF o documentos.
+5. **Seguridad:** una clave de acceso para usar la página.
+
+👉 Si te atascas, revisa el [Capítulo 6 · Problemas frecuentes](06_Problemas_frecuentes.md).

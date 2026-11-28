@@ -180,6 +180,6 @@ Haz esta secuencia:
 
 ## ✔️ Fin del Capítulo 4
 
-Tienes un chatbot completo **en tu computador**. Ahora, a mostrárselo al mundo.
+Tienes un chatbot completo **en tu computador**. Ahora, a probarlo desde otro dispositivo.
 
 👉 **Siguiente:** [Capítulo 5 · Compartir con ngrok](05_Compartir_con_ngrok.md)

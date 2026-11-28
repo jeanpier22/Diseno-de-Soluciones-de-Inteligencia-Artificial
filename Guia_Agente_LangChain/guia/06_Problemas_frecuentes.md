@@ -32,7 +32,7 @@ Busca tu mensaje de error en la tabla. Si no aparece, lee la **última línea** 
 | `RateLimitError` / `429` de OpenAI | Demasiadas llamadas seguidas o límite de la cuenta | Espera un minuto y reintenta |
 | `model_not_found` / `does not exist or you do not have access` | El modelo de `MODELO` no existe o tu cuenta no lo tiene | Prueba otro, por ejemplo `openai:gpt-5-nano` |
 | Cambié el `.env` y no pasó nada | `uvicorn` lee el `.env` solo al arrancar | Ciérralo (`Ctrl` + `C`) y vuelve a encenderlo |
-| Subí mi clave a GitHub por error | `.gitignore` mal escrito | **Borra esa clave en OpenAI y crea otra.** Luego corrige el `.gitignore` |
+| Mostré o compartí mi clave por error | La clave quedó expuesta | **Bórrala en OpenAI → API keys y crea otra** |
 
 ## API (`uvicorn`)
 
@@ -53,7 +53,7 @@ Busca tu mensaje de error en la tabla. Si no aparece, lee la **última línea** 
 | Mensaje / síntoma | Causa | Solución |
 |---|---|---|
 | El bot no recuerda lo anterior | Cada mensaje llega con un `sesion_id` distinto (o ninguno), o falta `checkpointer=InMemorySaver()` | Reenvía el mismo `sesion_id`; en el chat web viene resuelto. Revisa `agente.py` |
-| El bot "olvidó" todo en la nube | Render reinició o durmió el servicio | Es esperado con `InMemorySaver` (la memoria vive en la RAM) |
+| El bot "olvidó" todo después de reiniciar | Reiniciaste `uvicorn` | Es esperado con `InMemorySaver`: la memoria vive en la RAM y se borra al apagar la API |
 | Responde en inglés o con otro estilo | El prompt de sistema no se aplicó | Revisa `system_prompt=INSTRUCCIONES` y reinicia |
 | Tarda mucho en responder | Los modelos "razonan" antes de contestar | Normal (5-15 s). Para más velocidad prueba `openai:gpt-5-nano` |
 
@@ -72,34 +72,3 @@ Busca tu mensaje de error en la tabla. Si no aparece, lee la **última línea** 
 | `ngrok no se reconoce como un comando` | No está en el PATH | Cierra y reabre la terminal tras instalar |
 | `ERR_NGROK_4018` / authentication failed | Falta el token | `ngrok config add-authtoken TU_TOKEN` |
 | `Bad Gateway` / `ERR_NGROK_8012` | La API no está encendida | Enciende `uvicorn` en la otra terminal |
-
-## Docker
-
-| Mensaje / síntoma | Causa | Solución |
-|---|---|---|
-| `error during connect ... dockerDesktopLinuxEngine` | Docker Desktop cerrado | Ábrelo y espera "Engine running" |
-| `port is already allocated` | El puerto 8000 está ocupado | Cierra la API local o ngrok |
-| `The container name ... is already in use` | Ya existe ese contenedor | `docker rm chatbot-agente` |
-| `failed to read dockerfile` | Carpeta equivocada | Ejecuta `docker build` desde la raíz |
-| `open backend\.env: cannot find the file` | Carpeta equivocada o falta el `.env` | Ejecuta `docker run` desde la raíz y verifica `backend\.env` |
-| El chat dice que falta la clave dentro de Docker | Encendiste sin `--env-file` | Añade `--env-file backend\.env` |
-| `STATUS: unhealthy` | La API no arrancó | `docker logs chatbot-agente` |
-
-## GitHub
-
-| Mensaje / síntoma | Causa | Solución |
-|---|---|---|
-| `Author identity unknown` | No configuraste nombre y correo | `git config --global user.name "..."` y `user.email "..."` |
-| `Repository not found` / `Authentication failed` | URL o sesión incorrectas | Revisa la URL con `git remote -v` e inicia sesión |
-| `rejected ... fetch first` | Creaste el repo con README | Bórralo y créalo vacío |
-| `git status` muestra `.env` o `.venv` | `.gitignore` mal escrito | Corrígelo; `git rm -r --cached .` y `git add .` |
-
-## Render
-
-| Mensaje / síntoma | Causa | Solución |
-|---|---|---|
-| `failed to read dockerfile` | `Dockerfile` fuera de la raíz o Root Directory con texto | Muévelo a la raíz; deja Root Directory vacío |
-| Falla en `COPY backend/app` o `COPY frontend` | Carpetas no subidas a GitHub | Verifica en GitHub que existan |
-| **Port scan timeout** | El `CMD` no usa `$PORT` o falta `--host 0.0.0.0` | Revisa la última línea del Dockerfile |
-| El chat dice que falta la clave | Variable `OPENAI_API_KEY` ausente o mal escrita | Corrígela en **Environment** (mayúsculas exactas) |
-| La primera visita tarda 1 minuto | El plan gratuito se "duerme" | Espera; es normal |

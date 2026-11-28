@@ -2,7 +2,7 @@
 
 **Tiempo estimado:** 30 a 40 minutos (casi todo es descargar, instalar y crear cuentas).
 
-Esta guía te lleva **desde cero** hasta tener tu propio **chatbot con LangChain** funcionando en internet, con una página de chat que cualquiera puede abrir desde su celular. Está pensada para que la sigas **tú solo**: cada comando está escrito, explicado y con lo que deberías ver.
+Esta guía te lleva **desde cero** hasta tener tu propio **chatbot con LangChain** funcionando en tu computador, con una página de chat que puedes abrir también desde tu celular gracias a ngrok. Está pensada para que la sigas **tú solo**: cada comando está escrito, explicado y con lo que deberías ver.
 
 ---
 
@@ -29,9 +29,8 @@ Lo haremos en **etapas**. Cada capítulo termina con una **prueba**. No pases al
 | 2 | Tu primer agente de LangChain, conversando en la terminal |
 | 3 | Una API (backend) que expone el agente |
 | 4 | Una página de chat (frontend) conectada a la API |
-| 5 | Compartirla con ngrok (URL temporal) |
-| 6 | Empaquetarla con Docker |
-| 7 y 8 | Subirla a GitHub y desplegarla en Render (URL permanente) |
+| 5 | Compartirla con ngrok para probarla desde otro dispositivo |
+| 6 | Consulta: problemas frecuentes |
 
 ---
 
@@ -54,9 +53,8 @@ No hace falta memorizarlas. Vuelve aquí cuando algo no te suene.
 | **JSON** | El formato en que se envían datos por internet: `{"mensaje": "Hola"}`. |
 | **localhost** | "Mi propio computador". `http://localhost:8000` = el programa que corre aquí, en el puerto 8000. |
 | **Entorno virtual (.venv)** | Una carpeta con las librerías de Python solo de este proyecto. |
+| **ngrok** | Un programa que abre un "túnel": te da una dirección de internet que apunta a tu computador, para que otros prueben tu chatbot. |
 | **Variable de entorno** | Un valor (como tu clave) que se entrega al programa **desde fuera**, sin escribirlo en el código. |
-| **Docker** | Mete tu programa y todo lo que necesita en una "caja" que funciona igual en cualquier computador. |
-| **Despliegue** | Poner tu programa en un servidor de internet para que cualquiera lo use con tu PC apagado. |
 
 ---
 
@@ -85,35 +83,12 @@ python --version
 1. Descárgalo de <https://code.visualstudio.com/> e instálalo con las opciones por defecto.
 2. Ábrelo, haz clic en **Extensiones** (cuadritos, a la izquierda) e instala: **Python** (de Microsoft).
 
-### 3) Git
-
-1. Descárgalo de <https://git-scm.com/download/win> e instálalo dejando **todas las opciones por defecto**.
-2. Reabre PowerShell y comprueba:
-
-```powershell
-git --version
-```
-
-### 4) Docker Desktop
-
-1. Descárgalo de <https://www.docker.com/products/docker-desktop/> e instálalo. Si te pide activar **WSL 2**, acepta y reinicia.
-2. **Ábrelo** y espera a que abajo a la izquierda diga **"Engine running"**.
-3. Comprueba:
-
-```powershell
-docker --version
-```
-
-> Docker Desktop **debe estar abierto** cada vez que uses Docker (Capítulo 6).
-
-### 5) Cuentas
+### 3) Cuentas
 
 | Cuenta | Sitio | Para qué la usarás |
 |---|---|---|
 | **OpenAI Platform** | <https://platform.openai.com> | La **clave** para usar el modelo (ver 0.4) |
-| **GitHub** | <https://github.com> | Guardar tu código en internet |
-| **ngrok** | <https://ngrok.com> | Compartir tu API temporalmente |
-| **Render** | <https://render.com> | Desplegar (regístrate con el botón "GitHub") |
+| **ngrok** | <https://ngrok.com> | Compartir tu chatbot temporalmente |
 
 ---
 
@@ -127,12 +102,12 @@ docker --version
 
 > 🔒 **La clave es como la clave de tu banco.**
 > - **Nunca** la escribas dentro del código.
-> - **Nunca** la subas a GitHub ni la pegues en un chat, foto o captura.
+> - **Nunca** la subas a internet ni la pegues en un chat, foto o captura.
 > - Si crees que se filtró, bórrala en la página de OpenAI y crea otra.
 >
-> En esta guía la guardaremos en un archivo `.env` que **no se sube** a GitHub.
+> En esta guía la guardaremos en un archivo `.env` que es solo tuyo.
 
-> 💸 **Importante:** como tu chatbot será una página pública, **cualquiera con el enlace gastaría tu saldo**. Por eso el proyecto trae límites de mensajes y tú pondrás el límite mensual en OpenAI.
+> 💸 **Importante:** cuando lo compartas con ngrok, **cualquiera con el enlace gastaría tu saldo**. Por eso el proyecto trae límites de mensajes y tú pondrás el límite mensual en OpenAI.
 
 ---
 
@@ -140,9 +115,7 @@ docker --version
 
 - [ ] `python --version` funciona
 - [ ] VS Code instalado con la extensión Python
-- [ ] `git --version` funciona
-- [ ] Docker Desktop abierto ("Engine running") y `docker --version` funciona
-- [ ] Tengo cuenta de OpenAI, GitHub, ngrok y Render
+- [ ] Tengo cuenta de OpenAI y de ngrok
 - [ ] Tengo mi **clave de OpenAI** (`sk-...`) guardada en un lugar privado, y fijé un límite mensual
 
 👉 **Siguiente:** [Capítulo 1 · Crear el proyecto](01_Crear_el_proyecto.md)

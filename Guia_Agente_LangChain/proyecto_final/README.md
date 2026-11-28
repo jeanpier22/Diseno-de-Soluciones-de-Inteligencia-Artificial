@@ -17,14 +17,9 @@ python probar_agente.py            # conversar en la terminal
 uvicorn app.main:app --reload      # o levantar la API + el chat web en http://localhost:8000
 ```
 
-## Con Docker
+## Compartirlo con ngrok
 
-```powershell
-docker build -t chatbot-agente:1.0 .
-docker run -p 8000:8000 --env-file backend\.env --name chatbot-agente chatbot-agente:1.0
-```
-
-La clave **no** se guarda en la imagen: se entrega al encender el contenedor.
+Con la API encendida en el puerto 8000, en otra terminal: `ngrok http 8000` (ver Capítulo 5 de la guía).
 
 ## Variables de entorno
 

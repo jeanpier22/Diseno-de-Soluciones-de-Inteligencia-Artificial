@@ -32,7 +32,7 @@ from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langgraph.checkpoint.memory import InMemorySaver
 
-# Lee el archivo .env (en tu PC). En Render las variables se definen en el panel.
+# Lee el archivo backend/.env y deja tu clave disponible para LangChain.
 load_dotenv()
 
 INSTRUCCIONES = """Eres el Asistente de CERTUS, un chatbot amable que ayuda a estudiantes \

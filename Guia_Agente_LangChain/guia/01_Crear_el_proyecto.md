@@ -117,18 +117,7 @@ MODELO=openai:gpt-5-mini
 - `OPENAI_API_KEY` es tu clave.
 - `MODELO` es el modelo a usar. `gpt-5-mini` es barato y rápido. Si algún día quieres cambiarlo, solo cambias esta línea (el formato es `proveedor:modelo`).
 
-### Protegerlo: `.gitignore`
-
-Para que el `.env` **nunca** se suba a GitHub, crea en la **raíz** (`chatbot-agente`, al lado de `backend`) un archivo **`.gitignore`** con:
-
-```text
-.venv/
-__pycache__/
-.env
-backend/.env
-```
-
-> 🔒 Haz esto **ahora**, antes de usar Git. Una clave subida a GitHub por error puede ser robada en minutos.
+> 🔒 **Cuida tu clave:** el archivo `.env` es solo tuyo. No lo compartas, no lo envíes por chat ni lo subas a ningún sitio. Si le pasas el proyecto a un compañero, **bórrale el `.env`** antes.
 
 ---
 
@@ -138,7 +127,6 @@ Tu carpeta debe verse así (sin contar `.venv`):
 
 ```
 chatbot-agente/
-├── .gitignore
 ├── backend/
 │   ├── .env                    ← tu clave (secreta)
 │   ├── app/

@@ -15,8 +15,8 @@ from pydantic import BaseModel, Field
 from app.agente import crear_agente, texto_de
 
 BACKEND = Path(__file__).resolve().parent.parent
-# En tu PC el frontend esta en ../frontend. En Docker se indica con la variable FRONTEND_DIR.
-FRONTEND = Path(os.getenv("FRONTEND_DIR", BACKEND.parent / "frontend"))
+# El frontend esta en la carpeta ../frontend (al lado de backend)
+FRONTEND = BACKEND.parent / "frontend"
 
 # Limites para que nadie gaste tu saldo de OpenAI (la API es publica y sin clave)
 MAX_MENSAJES_DIA = int(os.getenv("MAX_MENSAJES_DIA", "200"))
@@ -54,7 +54,7 @@ class Respuesta(BaseModel):
 
 @app.get("/health")
 def health():
-    """Pregunta '¿estas vivo?'. Docker y Render la usan para saber si la API arranco bien."""
+    """Pregunta '¿estas vivo?'. sirve para comprobar que la API arranco bien."""
     return {"estado": "ok", "agente_listo": estado["agente"] is not None}
 
 
