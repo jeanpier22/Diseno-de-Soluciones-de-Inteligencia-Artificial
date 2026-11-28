@@ -660,7 +660,7 @@ export const MATERIAL_CLASE = [
  * contiene la presentacion; con null la sesion se muestra como "Proximamente".
  */
 export const SESIONES_DIAPOSITIVAS = [
-  { numero: 1, titulo: 'Introducción a la IA', temas: 'Historia, aplicaciones, tipos de IA y casos de éxito', material: null },
+  { numero: 1, titulo: 'Fundamentos de IA y modelos de lenguaje', temas: 'IA, machine learning, tokens, embeddings, atención, transformers y parámetros de generación', material: 'sesion1-fundamentos' },
   { numero: 2, titulo: 'Flujo de trabajo de soluciones con IA', temas: 'Recolección, entrenamiento, evaluación y despliegue', material: null },
   { numero: 3, titulo: 'Python, calidad de datos y EDA', temas: 'pandas, matplotlib, scikit-learn, limpieza, diccionario de datos y análisis exploratorio', material: 'sesion3' },
   { numero: 4, titulo: 'Ingeniería de características', temas: 'Selección, PCA, re-escalado y exposición de la Evidencia 2', material: 'sesion4' },
