@@ -1,0 +1,45 @@
+# CLAUDE.md — Diseño de Soluciones de Inteligencia Artificial (CERTUS)
+
+Curso de VI ciclo, 2026-2. Repositorio **público** con el material del curso y una web que lo publica.
+Sitio: https://jeanpier22.github.io/Diseno-de-Soluciones-de-Inteligencia-Artificial/
+Más detalle de estructura en `README.md`.
+
+## Reglas de trabajo
+
+- **Publicar siempre:** tras cada cambio de la web, commit + push a `main` sin que el usuario lo pida (GitHub Actions publica solo).
+- **Mantener este archivo al día:** cada vez que se agregue o cambie algo (sesión, guía, práctica, regla), actualizar la sección "Estado del proyecto" y el "Historial" en el mismo commit.
+- **Repo público:** nunca subir `_Docente/` ni nada con `SOLUCIONARIO` (ya en `.gitignore`).
+- Idioma: español.
+- Catálogo de la web: el único archivo a editar es `web/src/data/practicas.js`.
+
+## Estructura
+
+- `Presentaciones/` — diapositivas .pptx de las sesiones
+- `Cuadernos/` — cuadernos de Colab
+- `Sesion1/` — PDF, `links.txt` y `tokens.ipynb`
+- `Practicas/` — guía, cuaderno y dataset por práctica calificada (`Semana3y4`)
+- `Examen/` — datasets del examen y `generar.py`
+- `Guias/` — guías paso a paso: `Guia_Agente_LangChain`, `Guia_Despliegue_Paso_a_Paso`, `Guia_Red_Neuronal_Imagenes`
+- `Proyectos/` — `Proyecto_API_Modelo`
+- `web/` — sitio React + Tailwind (Vite); archivos servidos en `web/public/material/` y `web/public/practicas/`
+- `_Docente/` — solo docente, no se versiona
+
+## Publicar contenido nuevo
+
+1. Copiar archivos a `web/public/material/<id>/` o `web/public/practicas/<id>/`.
+2. Añadir la entrada en `web/src/data/practicas.js`.
+3. Commit + push a `main`.
+
+Desarrollo local: `cd web && npm install && npm run dev`.
+
+## Estado del proyecto
+
+- Sesión 1: fundamentos de IA y LLM (PDF de 40 diapositivas, cuaderno de tokens y embeddings, enlaces).
+- Sesiones 3–6: presentaciones .pptx (Python/EDA, ingeniería de características, modelos y evaluación, del modelo a la API).
+- Sesión 5: cuadernos por modelo (lineales, árboles, boosting, SVM) y de evaluación.
+- Guías: despliegue paso a paso, agente/chatbot LangChain (solo local y ngrok), primera red neuronal (CNN de dígitos, FastAPI, lienzo web).
+- Portada de la web organizada por sesiones, prácticas, guías y recursos.
+
+## Historial
+
+- 2026-11-30: se crea este CLAUDE.md (estado resumido a partir de los commits hasta `b201743`).
