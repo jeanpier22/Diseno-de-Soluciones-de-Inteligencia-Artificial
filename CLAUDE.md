@@ -14,7 +14,7 @@ Más detalle de estructura en `README.md`.
 
 ## Estructura
 
-- `Presentaciones/` — diapositivas .pptx de las sesiones
+- `Presentaciones/` — diapositivas .pptx de las sesiones y de estudio (`Redes_Neuronales_y_CNN`)
 - `Cuadernos/` — cuadernos de Colab
 - `Sesion1/` — PDF, `links.txt` y `tokens.ipynb`
 - `Practicas/` — guía, cuaderno y dataset por práctica calificada (`Semana3y4`)
@@ -39,7 +39,9 @@ Desarrollo local: `cd web && npm install && npm run dev`.
 - Sesión 5: cuadernos por modelo (lineales, árboles, boosting, SVM) y de evaluación.
 - Guías: despliegue paso a paso, agente/chatbot LangChain (solo local y ngrok), primera red neuronal (CNN de dígitos, FastAPI, lienzo web).
 - Portada de la web organizada por sesiones, prácticas, guías y recursos.
+- Presentación de estudio `Presentaciones/Redes_Neuronales_y_CNN.pptx` (42 diapositivas): teoría de redes neuronales y CNN con 8 ejemplos de cálculo resueltos, 8 ejercicios con respuestas y el puente a la guía de la CNN de dígitos. Publicada en la web como material `redes-neuronales` (PDF + PPTX).
 
 ## Historial
 
+- 2026-11-30: diapositivas Redes_Neuronales_y_CNN (42) con ejemplos de cálculo; guía de despliegue en la nube de la CNN sigue pendiente (la guía llega hasta ngrok).
 - 2026-11-30: se crea este CLAUDE.md (estado resumido a partir de los commits hasta `b201743`).

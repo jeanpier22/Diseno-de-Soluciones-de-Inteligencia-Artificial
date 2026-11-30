@@ -561,6 +561,47 @@ export const MATERIAL_CLASE = [
     ],
   },
   {
+    id: 'redes-neuronales',
+    titulo: 'Redes neuronales y CNN · Teoría y ejemplos de cálculo',
+    subtitulo: 'De la neurona artificial a reconocer dígitos en una página web',
+    estado: 'disponible',
+    tipo: 'Presentación',
+    extension: '42 diapositivas',
+    resumen:
+      'Presentación de estudio con la teoría de las redes neuronales y de las redes convolucionales (CNN), y un ejemplo de cálculo resuelto paso a paso por cada concepto: neurona, activaciones, paso hacia adelante, pérdida, descenso del gradiente, backpropagation, convolución, pooling, softmax y conteo de parámetros. Cierra con el modelo de la guía (Colab, FastAPI y lienzo web), errores comunes y 8 ejercicios con respuestas.',
+    objetivos: [
+      'Calcular a mano una neurona, un paso hacia adelante y un paso de entrenamiento con backpropagation.',
+      'Entender la pérdida, el descenso del gradiente, la tasa de aprendizaje y el sobreajuste.',
+      'Calcular una convolución, un max pooling, un softmax y el número de parámetros de una CNN.',
+    ],
+    temas: ['Redes neuronales', 'Backpropagation', 'CNN', 'Convolución', 'Softmax', 'Keras'],
+    documento: {
+      src: 'material/redes-neuronales/Redes_Neuronales_y_CNN.pdf',
+      paginas: 42,
+      peso: '0.8 MB',
+    },
+    descargas: [
+      {
+        etiqueta: 'Presentación en PDF',
+        detalle: 'Las 42 diapositivas, con ejemplos de cálculo y ejercicios resueltos',
+        archivo: 'material/redes-neuronales/Redes_Neuronales_y_CNN.pdf',
+        nombre: 'Redes_Neuronales_y_CNN.pdf',
+        tipo: 'PDF',
+        peso: '0.8 MB',
+        destacado: true,
+      },
+      {
+        etiqueta: 'Presentación editable (.pptx)',
+        detalle: 'Con notas del orador en las diapositivas clave',
+        archivo: 'material/redes-neuronales/Redes_Neuronales_y_CNN.pptx',
+        nombre: 'Redes_Neuronales_y_CNN.pptx',
+        tipo: 'PPTX',
+        peso: '1.2 MB',
+        destacado: false,
+      },
+    ],
+  },
+  {
     id: 'guia-despliegue',
     titulo: 'Guía paso a paso · Despliega tu modelo',
     subtitulo: 'Del modelo entrenado a una API en internet, desde cero',
