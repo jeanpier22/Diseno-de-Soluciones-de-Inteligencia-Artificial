@@ -63,7 +63,7 @@ export const PRACTICAS = [
         etiqueta: 'Abrir cuaderno en Google Colab',
         detalle:
           'Cuaderno de la práctica. Al abrirlo, sube también clientes_telecom.csv al panel de archivos de Colab',
-        archivo: `${COLAB}/Practica_Semana3y4/Practica_Bloque2_EDA_PCA_MatrizConfusion.ipynb`,
+        archivo: `${COLAB}/Practicas/Semana3y4/Practica_Bloque2_EDA_PCA_MatrizConfusion.ipynb`,
         tipo: 'COLAB',
         peso: 'en línea',
         externo: true,
@@ -355,7 +355,7 @@ export const MATERIAL_CLASE = [
       {
         etiqueta: 'Cuaderno del Bloque 2 en Colab',
         detalle: 'Las prácticas de la sesión, ejecutables paso a paso',
-        archivo: `${COLAB}/Bloque2_Calidad_EDA_Features_Colab.ipynb`,
+        archivo: `${COLAB}/Cuadernos/Bloque2_Calidad_EDA_Features_Colab.ipynb`,
         tipo: 'COLAB',
         peso: 'en línea',
         externo: true,
@@ -405,7 +405,7 @@ export const MATERIAL_CLASE = [
       {
         etiqueta: 'Cuaderno del Bloque 2 en Colab',
         detalle: 'Incluye la sección 8: ingeniería de características y PCA',
-        archivo: `${COLAB}/Bloque2_Calidad_EDA_Features_Colab.ipynb`,
+        archivo: `${COLAB}/Cuadernos/Bloque2_Calidad_EDA_Features_Colab.ipynb`,
         tipo: 'COLAB',
         peso: 'en línea',
         externo: true,
@@ -438,7 +438,7 @@ export const MATERIAL_CLASE = [
       {
         etiqueta: 'Práctica en vivo (Colab)',
         detalle: 'Cuaderno del taller: baseline, 4 modelos, validación cruzada, búsqueda de hiperparámetros, umbral y análisis de errores',
-        archivo: `${COLAB}/Sesion5_Modelos_y_Evaluacion_Colab.ipynb`,
+        archivo: `${COLAB}/Cuadernos/Sesion5_Modelos_y_Evaluacion_Colab.ipynb`,
         tipo: 'COLAB',
         peso: 'en línea',
         externo: true,
@@ -447,7 +447,7 @@ export const MATERIAL_CLASE = [
       {
         etiqueta: 'Colab · Modelos lineales',
         detalle: 'Regresión lineal y logística: C, penalty, class_weight, Ridge/Lasso, odds ratios, con gráficos',
-        archivo: `${COLAB}/Modelos_Lineales_Colab.ipynb`,
+        archivo: `${COLAB}/Cuadernos/Modelos_Lineales_Colab.ipynb`,
         tipo: 'COLAB',
         peso: 'en línea',
         externo: true,
@@ -456,7 +456,7 @@ export const MATERIAL_CLASE = [
       {
         etiqueta: 'Colab · Árboles de decisión',
         detalle: 'Gini, max_depth, min_samples_leaf, poda, importancia de variables y bosque aleatorio',
-        archivo: `${COLAB}/Arboles_de_Decision_Colab.ipynb`,
+        archivo: `${COLAB}/Cuadernos/Arboles_de_Decision_Colab.ipynb`,
         tipo: 'COLAB',
         peso: 'en línea',
         externo: true,
@@ -465,7 +465,7 @@ export const MATERIAL_CLASE = [
       {
         etiqueta: 'Colab · Boosting',
         detalle: 'Boosting hecho a mano, learning_rate, n_estimators, max_depth, subsample y early stopping',
-        archivo: `${COLAB}/Boosting_Colab.ipynb`,
+        archivo: `${COLAB}/Cuadernos/Boosting_Colab.ipynb`,
         tipo: 'COLAB',
         peso: 'en línea',
         externo: true,
@@ -474,7 +474,7 @@ export const MATERIAL_CLASE = [
       {
         etiqueta: 'Colab · SVM',
         detalle: 'Margen, vectores de soporte, C, kernel, gamma, mapa C×gamma y SVR, con gráficos',
-        archivo: `${COLAB}/SVM_Colab.ipynb`,
+        archivo: `${COLAB}/Cuadernos/SVM_Colab.ipynb`,
         tipo: 'COLAB',
         peso: 'en línea',
         externo: true,
@@ -590,7 +590,7 @@ export const MATERIAL_CLASE = [
       {
         etiqueta: 'Leer la guía en GitHub',
         detalle: 'Se lee directo en el navegador, con los capítulos enlazados entre sí',
-        archivo: `https://github.com/${REPO}/tree/main/Guia_Despliegue_Paso_a_Paso`,
+        archivo: `https://github.com/${REPO}/tree/main/Guias/Guia_Despliegue_Paso_a_Paso`,
         tipo: 'GITHUB',
         peso: 'en línea',
         externo: true,
@@ -629,7 +629,7 @@ export const MATERIAL_CLASE = [
       {
         etiqueta: 'Leer la guía en GitHub',
         detalle: 'Se lee directo en el navegador, con los capítulos enlazados entre sí',
-        archivo: `https://github.com/${REPO}/tree/main/Guia_Agente_LangChain`,
+        archivo: `https://github.com/${REPO}/tree/main/Guias/Guia_Agente_LangChain`,
         tipo: 'GITHUB',
         peso: 'en línea',
         externo: true,
@@ -657,7 +657,7 @@ export const MATERIAL_CLASE = [
       {
         etiqueta: 'Bloque 2 · Calidad, EDA y features (Colab)',
         detalle: 'Cuaderno completo con 6 ejercicios para practicar',
-        archivo: `${COLAB}/Bloque2_Calidad_EDA_Features_Colab.ipynb`,
+        archivo: `${COLAB}/Cuadernos/Bloque2_Calidad_EDA_Features_Colab.ipynb`,
         tipo: 'COLAB',
         peso: 'en línea',
         externo: true,
@@ -666,7 +666,7 @@ export const MATERIAL_CLASE = [
       {
         etiqueta: 'Tipos de gráficos con matplotlib (Colab)',
         detalle: 'Histograma, cajas, barras, dispersión y mapa de correlación',
-        archivo: `${COLAB}/Tipos_de_Graficos_matplotlib_Colab.ipynb`,
+        archivo: `${COLAB}/Cuadernos/Tipos_de_Graficos_matplotlib_Colab.ipynb`,
         tipo: 'COLAB',
         peso: 'en línea',
         externo: true,

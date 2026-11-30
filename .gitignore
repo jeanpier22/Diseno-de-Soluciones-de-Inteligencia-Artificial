@@ -3,9 +3,7 @@ web/node_modules/
 web/dist/
 
 # SOLO DOCENTE: el repositorio es publico, nada de esto debe subirse.
-Zona docente*/
-Zona docente*.zip
-Claude outputs/
+_Docente/
 *SOLUCIONARIO*
 
 # Sistema

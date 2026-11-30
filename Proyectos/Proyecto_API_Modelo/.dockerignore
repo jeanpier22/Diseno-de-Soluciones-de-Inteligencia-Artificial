@@ -1,0 +1,12 @@
+.venv/
+**/.venv/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+.vscode/
+backend/tests/
+backend/models/
+backend/requirements-dev.txt
+.git/
+README.md
+peticiones.http

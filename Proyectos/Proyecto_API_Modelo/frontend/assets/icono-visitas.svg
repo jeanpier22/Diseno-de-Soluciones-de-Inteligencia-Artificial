@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Torniquete de entrada con calendario">
+  <circle cx="60" cy="60" r="56" fill="#e8eefc"/>
+  <rect x="24" y="30" width="46" height="52" rx="8" fill="#ffffff" stroke="#0d2d6c" stroke-width="3"/>
+  <rect x="24" y="30" width="46" height="14" rx="7" fill="#0d2d6c"/>
+  <g fill="#0d2d6c"><rect x="32" y="52" width="8" height="8" rx="2"/><rect x="46" y="52" width="8" height="8" rx="2"/><rect x="60" y="52" width="6" height="8" rx="2"/></g>
+  <g fill="#e0245e"><rect x="32" y="66" width="8" height="8" rx="2"/><rect x="46" y="66" width="8" height="8" rx="2"/></g>
+  <circle cx="86" cy="42" r="8" fill="#e8b48a"/>
+  <path d="M86 52 L86 78 M86 78 L78 98 M86 78 L96 98 M86 60 L74 70 M86 60 L98 68" stroke="#e0245e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

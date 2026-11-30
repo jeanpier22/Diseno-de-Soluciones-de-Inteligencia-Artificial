@@ -1,0 +1,37 @@
+### Requiere la extension "REST Client" de VS Code. Clic en "Send Request" sobre cada bloque.
+
+### Salud
+GET http://localhost:8000/health
+
+### Informacion del modelo (version, variables, metricas)
+GET http://localhost:8000/model-info
+
+### Socio con riesgo alto (pocas visitas, quejas, sin pago automatico)
+POST http://localhost:8000/predict
+Content-Type: application/json
+
+{
+  "visitas_mes": 2, "clases_grupales_mes": 0, "quejas_6m": 3,
+  "cuota_mensual": 79, "meses_antiguedad": 3,
+  "plan": "Basico", "pago_automatico": "No"
+}
+
+### Socio con riesgo bajo (muchas visitas, pago automatico)
+POST http://localhost:8000/predict
+Content-Type: application/json
+
+{
+  "visitas_mes": 18, "clases_grupales_mes": 5, "quejas_6m": 0,
+  "cuota_mensual": 119, "meses_antiguedad": 24,
+  "plan": "Estandar", "pago_automatico": "Si"
+}
+
+### Entrada invalida: debe responder 422
+POST http://localhost:8000/predict
+Content-Type: application/json
+
+{
+  "visitas_mes": 400, "clases_grupales_mes": 0, "quejas_6m": 0,
+  "cuota_mensual": 79, "meses_antiguedad": 3,
+  "plan": "Oro", "pago_automatico": "No"
+}

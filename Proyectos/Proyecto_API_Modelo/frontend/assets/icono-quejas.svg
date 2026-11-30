@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Globo de diálogo con signo de admiración">
+  <circle cx="60" cy="60" r="56" fill="#e8eefc"/>
+  <path d="M26 34 H94 a8 8 0 0 1 8 8 V70 a8 8 0 0 1 -8 8 H62 L44 94 V78 H26 a8 8 0 0 1 -8 -8 V42 a8 8 0 0 1 8 -8 Z" fill="#ffffff" stroke="#0d2d6c" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="56" y="44" width="8" height="18" rx="4" fill="#e0245e"/>
+  <circle cx="60" cy="69" r="5" fill="#e0245e"/>
+</svg>

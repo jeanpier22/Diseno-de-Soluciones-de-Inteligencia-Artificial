@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Tarjeta con flechas de pago automático">
+  <circle cx="60" cy="60" r="56" fill="#e8eefc"/>
+  <rect x="22" y="38" width="76" height="46" rx="8" fill="#ffffff" stroke="#0d2d6c" stroke-width="3"/>
+  <rect x="22" y="48" width="76" height="9" fill="#0d2d6c"/>
+  <rect x="30" y="68" width="22" height="6" rx="3" fill="#e0245e"/>
+  <path d="M82 24 a20 20 0 0 1 14 8 M96 32 l-1 -9 -9 1" stroke="#1f9d6b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M38 98 a20 20 0 0 1 -14 -8 M24 90 l1 9 9 -1" stroke="#1f9d6b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-label="Sala de un gimnasio con cintas de correr, pesas y personas entrenando">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d2d6c"/>
+      <stop offset="1" stop-color="#1a4aa8"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="400" fill="url(#fondo)"/>
+  <!-- ventanales -->
+  <g fill="#ffffff" opacity=".10">
+    <rect x="560" y="30" width="110" height="200" rx="6"/>
+    <rect x="690" y="30" width="110" height="200" rx="6"/>
+    <rect x="820" y="30" width="110" height="200" rx="6"/>
+  </g>
+  <!-- espejo -->
+  <rect x="40" y="40" width="440" height="190" rx="10" fill="#ffffff" opacity=".07"/>
+  <!-- piso -->
+  <rect y="300" width="960" height="100" fill="#0a2250"/>
+  <rect y="300" width="960" height="6" fill="#e0245e" opacity=".85"/>
+
+  <!-- cinta de correr -->
+  <g>
+    <rect x="70" y="268" width="230" height="26" rx="13" fill="#2b2f3a"/>
+    <rect x="86" y="276" width="200" height="8" rx="4" fill="#4b5163"/>
+    <path d="M250 268 L262 150" stroke="#9aa3b8" stroke-width="10" stroke-linecap="round"/>
+    <rect x="232" y="128" width="70" height="30" rx="8" fill="#e0245e"/>
+    <rect x="242" y="136" width="50" height="14" rx="3" fill="#ffd9e4"/>
+    <!-- corredor -->
+    <circle cx="170" cy="150" r="17" fill="#ffd2b0"/>
+    <path d="M170 168 L176 222" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
+    <path d="M176 222 L206 250 L204 268" stroke="#9fc1ff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M176 222 L148 246 L132 266" stroke="#9fc1ff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M172 180 L204 196 L222 176" stroke="#ffd2b0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M170 182 L146 200 L136 184" stroke="#ffd2b0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+
+  <!-- segunda cinta (fondo, mas tenue) -->
+  <g opacity=".55">
+    <rect x="330" y="268" width="150" height="20" rx="10" fill="#2b2f3a"/>
+    <path d="M450 268 L458 176" stroke="#9aa3b8" stroke-width="8" stroke-linecap="round"/>
+    <rect x="436" y="160" width="46" height="22" rx="6" fill="#e0245e"/>
+  </g>
+
+  <!-- barra con discos -->
+  <g>
+    <rect x="520" y="284" width="230" height="8" rx="4" fill="#cfd6e6"/>
+    <rect x="528" y="248" width="16" height="80" rx="4" fill="#e0245e"/>
+    <rect x="548" y="258" width="12" height="60" rx="3" fill="#ffffff"/>
+    <rect x="726" y="248" width="16" height="80" rx="4" fill="#e0245e"/>
+    <rect x="710" y="258" width="12" height="60" rx="3" fill="#ffffff"/>
+    <path d="M520 300 L520 328 M750 300 L750 328" stroke="#9aa3b8" stroke-width="6"/>
+  </g>
+
+  <!-- estante de mancuernas -->
+  <g>
+    <rect x="790" y="196" width="140" height="120" rx="6" fill="#16224a"/>
+    <rect x="796" y="204" width="128" height="6" fill="#9aa3b8"/>
+    <rect x="796" y="254" width="128" height="6" fill="#9aa3b8"/>
+    <g fill="#e0245e">
+      <circle cx="812" cy="228" r="9"/><circle cx="836" cy="228" r="9"/>
+      <circle cx="864" cy="228" r="9"/><circle cx="888" cy="228" r="9"/>
+    </g>
+    <g stroke="#cfd6e6" stroke-width="4"><path d="M812 228 H836 M864 228 H888"/></g>
+    <g fill="#ffffff">
+      <circle cx="812" cy="284" r="11"/><circle cx="842" cy="284" r="11"/>
+      <circle cx="876" cy="284" r="11"/><circle cx="906" cy="284" r="11"/>
+    </g>
+    <g stroke="#cfd6e6" stroke-width="4"><path d="M812 284 H842 M876 284 H906"/></g>
+  </g>
+
+  <!-- socio levantando mancuerna -->
+  <g>
+    <circle cx="640" cy="170" r="16" fill="#e8b48a"/>
+    <path d="M640 188 L640 246" stroke="#e0245e" stroke-width="18" stroke-linecap="round"/>
+    <path d="M640 246 L626 300 M640 246 L656 300" stroke="#1b2a52" stroke-width="12" stroke-linecap="round"/>
+    <path d="M640 200 L610 214 L606 186" stroke="#e8b48a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M640 200 L670 214 L674 186" stroke="#e8b48a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="594" y="176" width="26" height="8" rx="4" fill="#cfd6e6"/><circle cx="594" cy="180" r="7" fill="#ffffff"/><circle cx="620" cy="180" r="7" fill="#ffffff"/>
+    <rect x="660" y="176" width="26" height="8" rx="4" fill="#cfd6e6"/><circle cx="660" cy="180" r="7" fill="#ffffff"/><circle cx="686" cy="180" r="7" fill="#ffffff"/>
+  </g>
+
+  <!-- letrero -->
+  <g>
+    <rect x="52" y="52" width="170" height="44" rx="10" fill="#e0245e"/>
+    <text x="137" y="82" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" fill="#ffffff">FIT LIMA</text>
+  </g>
+</svg>

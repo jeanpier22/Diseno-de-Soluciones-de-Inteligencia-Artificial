@@ -1,0 +1,5 @@
+https://platform.openai.com/tokenizer
+https://platform.openai.com/
+https://ernestos-private-organization.gitbook.io/ai-engineer/asistente-con-openai-platform
+https://colab.research.google.com/drive/1MQFuihMgfJ5-7qHNBMkPXV8A3wU_sOsl?usp=sharing
+https://aistudio.google.com/

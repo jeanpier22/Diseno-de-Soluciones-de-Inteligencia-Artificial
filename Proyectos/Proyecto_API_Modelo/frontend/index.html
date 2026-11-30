@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitLima · Predicción de abandono de socios</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="marca" href="#inicio"><span class="logo">F</span> FitLima <small>predicción de abandono</small></a>
+    <nav>
+      <a href="#negocio">El negocio</a>
+      <a href="#variables">Qué medimos</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#probar" class="cta">Probar el modelo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============================================================ HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-txt">
+      <p class="etiqueta">Caso de práctica · Clasificación binaria</p>
+      <h1>¿Qué socios están a punto de dejar el gimnasio?</h1>
+      <p class="lead">Un modelo de machine learning estima, a partir de siete datos de cada socio, la probabilidad de que
+        abandone. Con esa señal el equipo comercial puede actuar <b>antes</b> de perderlo.</p>
+      <div class="chips">
+        <span>Variable objetivo: <b>abandono</b> (1 = se va, 0 = se queda)</span>
+        <span>Modelo: <b>regresión logística</b></span>
+        <span>Datos: <b>2 000 socios</b>, 26 % abandonó</span>
+      </div>
+      <a class="btn" href="#probar">Probar con un socio</a>
+    </div>
+    <img class="hero-img" src="assets/hero-gimnasio.svg" alt="Sala de un gimnasio con cintas de correr, pesas y personas entrenando">
+  </section>
+
+  <!-- ============================================================ NEGOCIO -->
+  <section id="negocio" class="seccion">
+    <h2>El negocio y el problema</h2>
+    <p class="sub">FitLima es un gimnasio ficticio con seis sedes en Lima (Lima Centro, Miraflores, San Borja, Surco, Los Olivos y Callao).
+      Los datos de este ejemplo son simulados para practicar.</p>
+    <div class="trio">
+      <article class="tarjeta">
+        <span class="num">1</span>
+        <h3>El problema</h3>
+        <p>Captar un socio nuevo cuesta más que retener a uno actual. Hoy el gimnasio se entera del abandono cuando el socio ya se fue.</p>
+      </article>
+      <article class="tarjeta">
+        <span class="num">2</span>
+        <h3>La pregunta</h3>
+        <p>Dado cómo usa el gimnasio, qué paga y qué experiencia tuvo un socio, ¿<b>abandonará</b> o <b>se quedará</b>? Son dos clases: por eso es un problema de clasificación.</p>
+      </article>
+      <article class="tarjeta">
+        <span class="num">3</span>
+        <h3>La decisión</h3>
+        <p>Si el riesgo es alto, el equipo contacta al socio a tiempo: clase de prueba, atención a su queja u oferta de pago automático.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================ VARIABLES -->
+  <section id="variables" class="seccion alt">
+    <h2>Qué vamos a medir: las 7 características</h2>
+    <p class="sub">Cada socio se describe con estos datos. Son las <b>entradas</b> del modelo (<i>features</i>); lo que se predice es el abandono.
+      Los porcentajes salen de los datos de práctica ya limpios (<code>gimnasio_socios.csv</code>, Sesión 3).</p>
+
+    <div class="grilla">
+      <article class="var">
+        <img src="assets/icono-visitas.svg" alt="">
+        <div>
+          <h3>Visitas al mes</h3>
+          <p class="codigo">visitas_mes · numérica · 0 a 31</p>
+          <p>Cuántas veces al mes viene el socio. Mide su hábito de uso.</p>
+          <p class="dato">Hasta 3 visitas: abandona el <b>53 %</b>. Más de 12 visitas: solo el <b>3 %</b>.</p>
+        </div>
+      </article>
+      <article class="var">
+        <img src="assets/icono-clases.svg" alt="">
+        <div>
+          <h3>Clases grupales al mes</h3>
+          <p class="codigo">clases_grupales_mes · entero · 0 a 60</p>
+          <p>A cuántas clases grupales asiste. Mide su vínculo social con el gimnasio.</p>
+          <p class="dato">Sin clases: abandona el <b>33 %</b>. Con más de 4: el <b>15 %</b>.</p>
+        </div>
+      </article>
+      <article class="var">
+        <img src="assets/icono-quejas.svg" alt="">
+        <div>
+          <h3>Quejas en 6 meses</h3>
+          <p class="codigo">quejas_6m · entero · 0 a 50</p>
+          <p>Reclamos que registró en el último semestre. Mide su experiencia de servicio.</p>
+          <p class="dato">Sin quejas: abandona el <b>21 %</b>. Con 3 o más: el <b>46 %</b>.</p>
+        </div>
+      </article>
+      <article class="var">
+        <img src="assets/icono-plan.svg" alt="">
+        <div>
+          <h3>Plan y cuota mensual</h3>
+          <p class="codigo">plan · categórica (Básico, Estándar, Premium)<br>cuota_mensual · numérica · S/ 30 a 400</p>
+          <p>Qué contrató y cuánto paga. Mide el costo que percibe.</p>
+          <p class="dato">Básico <b>21 %</b>, Estándar <b>29 %</b>, Premium <b>31 %</b>. El plan arrastra la cuota, por eso el modelo usa ambas.</p>
+        </div>
+      </article>
+      <article class="var">
+        <img src="assets/icono-pago.svg" alt="">
+        <div>
+          <h3>Pago automático</h3>
+          <p class="codigo">pago_automatico · binaria (Sí / No)</p>
+          <p>Si la cuota se cobra sola cada mes. Mide cuánta fricción hay para seguir.</p>
+          <p class="dato">Con pago automático: abandona el <b>21 %</b>. Sin él: el <b>33 %</b>.</p>
+        </div>
+      </article>
+      <article class="var">
+        <img src="assets/icono-antiguedad.svg" alt="">
+        <div>
+          <h3>Antigüedad</h3>
+          <p class="codigo">meses_antiguedad · numérica · 0 a 120</p>
+          <p>Meses desde que se inscribió. Mide cuánto tiempo lleva en el gimnasio.</p>
+          <p class="dato">Hasta 6 meses: abandona el <b>30 %</b>. Más de 24 meses: el <b>20 %</b>.</p>
+        </div>
+      </article>
+    </div>
+    <p class="nota">Lo que <b>no</b> se usa para predecir: la sede, el peso, la talla, el objetivo del socio ni la fecha de inscripción.
+      La sede casi no distingue al abandono (entre 22 % y 30 % según la sede, con pocos socios por sede), y los demás datos no entran al modelo de este ejemplo.</p>
+  </section>
+
+  <!-- ============================================================ COMO FUNCIONA -->
+  <section id="como" class="seccion">
+    <h2>Cómo funciona</h2>
+    <div class="pasos">
+      <div class="paso"><span class="num">1</span><h3>Ingresas los datos</h3><p>El formulario envía los siete datos a la API con una petición <code>POST /predict</code>.</p></div>
+      <div class="flecha" aria-hidden="true">→</div>
+      <div class="paso"><span class="num">2</span><h3>La API valida y predice</h3><p>Comprueba rangos y tipos, aplica el mismo preprocesamiento del entrenamiento y calcula la probabilidad.</p></div>
+      <div class="flecha" aria-hidden="true">→</div>
+      <div class="paso"><span class="num">3</span><h3>Ves el resultado</h3><p>Clasificación, probabilidad y qué datos pesaron más en esa predicción.</p></div>
+    </div>
+    <div class="modelo" id="modelo-info" hidden>
+      <h3>El modelo que responde</h3>
+      <div class="metricas">
+        <div><span id="m-version">–</span><small>versión</small></div>
+        <div><span id="m-acc">–</span><small>exactitud en prueba</small></div>
+        <div><span id="m-auc">–</span><small>AUC en prueba</small></div>
+        <div><span id="m-n">–</span><small>socios de entrenamiento</small></div>
+      </div>
+      <p class="nota" style="margin-top:12px">Exactitud: de cada 100 socios nuevos acierta aproximadamente ese porcentaje. AUC: qué tan bien separa a quienes se van de quienes se quedan (0,5 = azar, 1 = perfecto).</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ PROBAR -->
+  <section id="probar" class="seccion alt">
+    <h2>Probar el modelo</h2>
+    <p class="sub">Ingresa los datos de un socio o elige un ejemplo. Cada campo indica su unidad y su rango válido.</p>
+    <div class="probar">
+      <form id="form" class="panel" novalidate>
+        <h3>Datos del socio</h3>
+
+        <fieldset>
+          <legend>Uso del gimnasio</legend>
+          <label for="visitas_mes">Visitas al mes <em>veces · 0 a 31</em></label>
+          <input id="visitas_mes" type="number" min="0" max="31" step="1" required>
+          <label for="clases_grupales_mes">Clases grupales al mes <em>clases · 0 a 60</em></label>
+          <input id="clases_grupales_mes" type="number" min="0" max="60" step="1" required>
+        </fieldset>
+
+        <fieldset>
+          <legend>Experiencia y antigüedad</legend>
+          <label for="quejas_6m">Quejas en los últimos 6 meses <em>quejas · 0 a 50</em></label>
+          <input id="quejas_6m" type="number" min="0" max="50" step="1" required>
+          <label for="meses_antiguedad">Antigüedad <em>meses · 0 a 120</em></label>
+          <input id="meses_antiguedad" type="number" min="0" max="120" step="1" required>
+        </fieldset>
+
+        <fieldset>
+          <legend>Contrato y pago</legend>
+          <div class="fila">
+            <div>
+              <label for="plan">Plan</label>
+              <select id="plan"><option value="Basico">Básico</option><option value="Estandar">Estándar</option><option value="Premium">Premium</option></select>
+            </div>
+            <div>
+              <label for="pago_automatico">Pago automático</label>
+              <select id="pago_automatico"><option value="Si">Sí</option><option value="No">No</option></select>
+            </div>
+          </div>
+          <label for="cuota_mensual">Cuota mensual <em>soles · 30 a 400</em></label>
+          <input id="cuota_mensual" type="number" min="30" max="400" step="1" required>
+        </fieldset>
+
+        <div class="acciones">
+          <button class="btn" type="submit">Predecir</button>
+          <button class="btn sec" type="button" data-ej="riesgo">Ejemplo: riesgo alto</button>
+          <button class="btn sec" type="button" data-ej="fiel">Ejemplo: socio fiel</button>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+      </form>
+
+      <aside class="panel" id="panel-resultado" aria-live="polite">
+        <h3>Resultado</h3>
+        <p id="vacio" class="muted">Completa el formulario o elige un ejemplo y pulsa <b>Predecir</b>.</p>
+        <div id="resultado" hidden>
+          <div class="veredicto" id="veredicto"></div>
+          <div class="pct" id="pct"></div>
+          <div class="barra"><div id="relleno"></div></div>
+          <div class="escala"><span>0 % se queda</span><span>50 %</span><span>100 % se va</span></div>
+          <span class="nivel" id="nivel"></span>
+
+          <h4>Qué datos pesaron más</h4>
+          <p class="muted chico">Cuánto empuja cada dato la predicción respecto de un socio promedio.</p>
+          <ul class="factores" id="factores"></ul>
+          <div class="leyenda"><span><i class="bajo"></i>empuja a quedarse</span><span><i class="alto"></i>empuja a abandonar</span></div>
+
+          <div class="accion" id="accion"></div>
+          <p class="muted chico" id="version"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Ejercicio de práctica con datos simulados: no usar para decisiones reales. API documentada en <a href="/docs">/docs</a> · estado en <a href="/health">/health</a>.</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

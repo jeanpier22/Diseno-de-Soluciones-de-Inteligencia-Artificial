@@ -1,28 +1,36 @@
-import { ArrowRight, BookOpenCheck, FlaskConical, GraduationCap, Sparkles } from 'lucide-react'
+import { ArrowRight, BookOpenCheck, FlaskConical, GraduationCap, Presentation, Rocket, Sparkles } from 'lucide-react'
 import PracticaCard from '../components/PracticaCard'
 import MaterialCard from '../components/MaterialCard'
 import CertusLogo from '../components/CertusLogo'
 import { Link } from 'react-router-dom'
 import { CURSO, getMaterial, MATERIAL_CLASE, PRACTICAS, SESIONES_DIAPOSITIVAS } from '../data/practicas'
 
-function Estadistica({ icono: Icono, valor, etiqueta }) {
+function irA(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+function Acceso({ icono: Icono, etiqueta, cuenta, destino }) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur">
+    <button
+      type="button"
+      onClick={() => irA(destino)}
+      className="group flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-left backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/20"
+    >
       <Icono className="h-5 w-5 shrink-0 text-brand-200" />
-      <div className="leading-tight">
-        <div className="text-lg font-bold text-white">{valor}</div>
-        <div className="text-xs text-brand-100/80">{etiqueta}</div>
-      </div>
-    </div>
+      <span className="leading-tight">
+        <span className="block text-sm font-bold text-white">{etiqueta}</span>
+        <span className="block text-xs text-brand-100/80">{cuenta}</span>
+      </span>
+    </button>
   )
 }
 
 function Diapositivas() {
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-14 sm:px-8 lg:px-12">
-      <h2 className="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">Diapositivas</h2>
+    <section id="sesiones" className="mx-auto max-w-6xl scroll-mt-20 px-5 pt-14 pb-14 sm:px-8 lg:px-12">
+      <h2 className="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">Sesiones</h2>
       <p className="mt-2 text-slate-600 dark:text-slate-400">
-        Presentaciones de cada sesión, en orden. Se ven en línea y se descargan en PDF y PowerPoint.
+        Una fila por sesión, en orden. Cada una abre sus diapositivas, cuadernos y archivos de apoyo.
       </p>
       <ul className="card mt-8 divide-y divide-slate-100 overflow-hidden dark:divide-slate-800">
         {SESIONES_DIAPOSITIVAS.map((s) => {
@@ -67,10 +75,10 @@ function Diapositivas() {
   )
 }
 
-function SeccionMateriales({ titulo, descripcion, items }) {
+function SeccionMateriales({ id, titulo, descripcion, items }) {
   if (items.length === 0) return null
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-14 sm:px-8 lg:px-12">
+    <section id={id} className="mx-auto max-w-6xl scroll-mt-20 px-5 pb-14 sm:px-8 lg:px-12">
       <h2 className="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">{titulo}</h2>
       <p className="mt-2 text-slate-600 dark:text-slate-400">{descripcion}</p>
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -83,7 +91,8 @@ function SeccionMateriales({ titulo, descripcion, items }) {
 }
 
 export default function Home() {
-  const otros = MATERIAL_CLASE.filter((m) => m.tipo !== 'Presentación')
+  const guias = MATERIAL_CLASE.filter((m) => m.tipo === 'Guía')
+  const recursos = MATERIAL_CLASE.filter((m) => m.tipo !== 'Presentación' && m.tipo !== 'Guía')
   const disponibles = PRACTICAS.filter((p) => p.estado === 'disponible').length
 
   return (
@@ -106,7 +115,7 @@ export default function Home() {
           className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-400/20 blur-3xl"
         />
 
-        <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24 lg:px-12">
+        <div className="relative mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16 lg:px-12">
           <div className="flex animate-fade-up flex-wrap items-center gap-3">
             <CertusLogo className="h-9" sombra />
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold text-brand-100 backdrop-blur">
@@ -136,9 +145,10 @@ export default function Home() {
             className="mt-9 flex animate-fade-up flex-wrap gap-3"
             style={{ animationDelay: '240ms' }}
           >
-            <Estadistica icono={BookOpenCheck} valor={MATERIAL_CLASE.length} etiqueta="Materiales de clase" />
-            <Estadistica icono={FlaskConical} valor={disponibles} etiqueta="Prácticas publicadas" />
-            <Estadistica icono={GraduationCap} valor={CURSO.docente} etiqueta="Docente del curso" />
+            <Acceso icono={Presentation} etiqueta="Sesiones" cuenta={`${SESIONES_DIAPOSITIVAS.length} sesiones`} destino="sesiones" />
+            <Acceso icono={FlaskConical} etiqueta="Prácticas" cuenta={`${disponibles} publicadas`} destino="practicas" />
+            <Acceso icono={Rocket} etiqueta="Guías" cuenta={`${guias.length} paso a paso`} destino="guias" />
+            <Acceso icono={BookOpenCheck} etiqueta="Recursos" cuenta={`${recursos.length} de apoyo`} destino="recursos" />
           </div>
         </div>
 
@@ -148,8 +158,10 @@ export default function Home() {
         </div>
       </section>
 
+      <Diapositivas />
+
       {/* -------------------------------------------------------- Practicas */}
-      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:px-12">
+      <section id="practicas" className="mx-auto max-w-6xl scroll-mt-20 px-5 pb-14 sm:px-8 lg:px-12">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
@@ -168,14 +180,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ------------------------------------------------------ Diapositivas */}
-      <Diapositivas />
-
-      {/* --------------------------------------------------- Material de clase */}
       <SeccionMateriales
-        titulo="Material de clase"
-        descripcion="Cuadernos, prompts y bases de datos de apoyo para practicar."
-        items={otros}
+        id="guias"
+        titulo="Guías paso a paso"
+        descripcion="Proyectos completos para construir y desplegar, con el código listo."
+        items={guias}
+      />
+
+      <SeccionMateriales
+        id="recursos"
+        titulo="Recursos de apoyo"
+        descripcion="Cuadernos, prompts y bases de datos para practicar."
+        items={recursos}
       />
 
     </>

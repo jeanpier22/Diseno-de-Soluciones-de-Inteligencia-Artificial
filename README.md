@@ -8,14 +8,18 @@ cuadernos de Google Colab, datasets y guías de práctica.
 ## Estructura
 
 ```
-├── Bloque2_Calidad_EDA_Features_Colab.ipynb    cuadernos (los abre Colab desde aquí)
-├── Tipos_de_Graficos_matplotlib_Colab.ipynb
-├── Practica_Semana3y4/                         guía, cuaderno y dataset de la práctica
-├── Sesion*.pptx                                presentaciones originales
-├── web/                                        sitio React + Tailwind (GitHub Pages)
-│   ├── public/material/  public/practicas/       archivos que sirve el sitio
-│   └── src/data/practicas.js                     catálogo: único archivo a editar
-└── .github/workflows/deploy.yml                publicación automática al hacer push a main
+├── Presentaciones/   diapositivas originales (.pptx) de las sesiones
+├── Cuadernos/        cuadernos de Colab (los abre Colab desde aquí)
+├── Sesion1/          material suelto de la sesión 1
+├── Practicas/        guía, cuaderno y dataset de cada práctica calificada
+├── Examen/           bases de datos del examen
+├── Guias/            guías paso a paso (despliegue, agente LangChain)
+├── Proyectos/        proyectos de ejemplo de las sesiones
+├── _Docente/         SOLO DOCENTE, no se versiona
+├── web/              sitio React + Tailwind (GitHub Pages)
+│   ├── public/material/  public/practicas/   archivos que sirve el sitio
+│   └── src/data/practicas.js                 catálogo: único archivo a editar
+└── .github/workflows/deploy.yml              publicación automática al hacer push a main
 ```
 
 ## Publicar contenido nuevo
@@ -30,4 +34,4 @@ cuadernos de Google Colab, datasets y guías de práctica.
 cd web && npm install && npm run dev
 ```
 
-> El solucionario y la zona docente no se versionan (ver `.gitignore`): el repositorio es público.
+> El solucionario y `_Docente/` no se versionan (ver `.gitignore`): el repositorio es público.

@@ -1,0 +1,52 @@
+{
+  "version": "2.0.0",
+  "options": { "cwd": "${workspaceFolder}/backend" },
+  "tasks": [
+    {
+      "label": "1. Instalar dependencias",
+      "type": "shell",
+      "command": "python -m venv ../.venv && ../.venv/Scripts/python -m pip install -r requirements-dev.txt",
+      "problemMatcher": []
+    },
+    {
+      "label": "2. Entrenar modelo",
+      "type": "shell",
+      "command": "../.venv/Scripts/python train.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "3. Correr pruebas",
+      "type": "shell",
+      "command": "../.venv/Scripts/python -m pytest -v",
+      "problemMatcher": []
+    },
+    {
+      "label": "3b. API local (uvicorn)",
+      "type": "shell",
+      "command": "../.venv/Scripts/python -m uvicorn app.main:app --reload --port 8000",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "3c. ngrok: URL publica del puerto 8000",
+      "type": "shell",
+      "command": "ngrok http 8000",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "4. Docker: construir y levantar",
+      "type": "shell",
+      "command": "docker compose up --build",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "5. Docker: apagar",
+      "type": "shell",
+      "command": "docker compose down",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}
