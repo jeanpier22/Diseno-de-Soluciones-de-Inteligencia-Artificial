@@ -566,7 +566,7 @@ export const MATERIAL_CLASE = [
     subtitulo: 'De la neurona artificial a reconocer dígitos en una página web',
     estado: 'disponible',
     tipo: 'Presentación',
-    extension: '42 diapositivas',
+    extension: '44 diapositivas',
     resumen:
       'Presentación de estudio con la teoría de las redes neuronales y de las redes convolucionales (CNN), y un ejemplo de cálculo resuelto paso a paso por cada concepto: neurona, activaciones, paso hacia adelante, pérdida, descenso del gradiente, backpropagation, convolución, pooling, softmax y conteo de parámetros. Cierra con el modelo de la guía (Colab, FastAPI y lienzo web), errores comunes y 8 ejercicios con respuestas.',
     objetivos: [
@@ -577,13 +577,13 @@ export const MATERIAL_CLASE = [
     temas: ['Redes neuronales', 'Backpropagation', 'CNN', 'Convolución', 'Softmax', 'Keras'],
     documento: {
       src: 'material/redes-neuronales/Redes_Neuronales_y_CNN.pdf',
-      paginas: 42,
+      paginas: 44,
       peso: '0.8 MB',
     },
     descargas: [
       {
         etiqueta: 'Presentación en PDF',
-        detalle: 'Las 42 diapositivas, con ejemplos de cálculo y ejercicios resueltos',
+        detalle: 'Las 44 diapositivas, con ejemplos de cálculo y ejercicios resueltos',
         archivo: 'material/redes-neuronales/Redes_Neuronales_y_CNN.pdf',
         nombre: 'Redes_Neuronales_y_CNN.pdf',
         tipo: 'PDF',
