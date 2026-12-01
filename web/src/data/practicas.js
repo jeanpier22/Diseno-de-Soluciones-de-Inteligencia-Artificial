@@ -566,9 +566,9 @@ export const MATERIAL_CLASE = [
     subtitulo: 'De la neurona artificial a reconocer dígitos en una página web',
     estado: 'disponible',
     tipo: 'Presentación',
-    extension: '44 diapositivas',
+    extension: '54 diapositivas',
     resumen:
-      'Presentación de estudio con la teoría de las redes neuronales y de las redes convolucionales (CNN), y un ejemplo de cálculo resuelto paso a paso por cada concepto: neurona, activaciones, paso hacia adelante, pérdida, descenso del gradiente, backpropagation, convolución, pooling, softmax y conteo de parámetros. Cierra con el modelo de la guía (Colab, FastAPI y lienzo web), errores comunes y 8 ejercicios con respuestas.',
+      'Presentación de estudio con diapositivas de lectura (texto para leer y entender cada concepto) y la teoría de las redes neuronales y de las redes convolucionales (CNN), y un ejemplo de cálculo resuelto paso a paso por cada concepto: neurona, activaciones, paso hacia adelante, pérdida, descenso del gradiente, backpropagation, convolución, pooling, softmax y conteo de parámetros. Cierra con el modelo de la guía (Colab, FastAPI y lienzo web), errores comunes y 8 ejercicios con respuestas.',
     objetivos: [
       'Calcular a mano una neurona, un paso hacia adelante y un paso de entrenamiento con backpropagation.',
       'Entender la pérdida, el descenso del gradiente, la tasa de aprendizaje y el sobreajuste.',
@@ -577,17 +577,17 @@ export const MATERIAL_CLASE = [
     temas: ['Redes neuronales', 'Backpropagation', 'CNN', 'Convolución', 'Softmax', 'Keras'],
     documento: {
       src: 'material/redes-neuronales/Redes_Neuronales_y_CNN.pdf',
-      paginas: 44,
-      peso: '0.8 MB',
+      paginas: 54,
+      peso: '0.9 MB',
     },
     descargas: [
       {
         etiqueta: 'Presentación en PDF',
-        detalle: 'Las 44 diapositivas, con ejemplos de cálculo y ejercicios resueltos',
+        detalle: 'Las 54 diapositivas, con ejemplos de cálculo y ejercicios resueltos',
         archivo: 'material/redes-neuronales/Redes_Neuronales_y_CNN.pdf',
         nombre: 'Redes_Neuronales_y_CNN.pdf',
         tipo: 'PDF',
-        peso: '0.8 MB',
+        peso: '0.9 MB',
         destacado: true,
       },
       {
@@ -596,7 +596,7 @@ export const MATERIAL_CLASE = [
         archivo: 'material/redes-neuronales/Redes_Neuronales_y_CNN.pptx',
         nombre: 'Redes_Neuronales_y_CNN.pptx',
         tipo: 'PPTX',
-        peso: '1.2 MB',
+        peso: '1.6 MB',
         destacado: false,
       },
     ],
