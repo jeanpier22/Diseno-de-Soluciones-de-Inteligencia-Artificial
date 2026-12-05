@@ -1,34 +1,44 @@
-# Guía paso a paso: analizador de opiniones, de las palabras a una página en internet
+# Guía paso a paso: analizador de opiniones, entrenado en tu PC y publicado en internet
 
 **Curso:** Diseño de Soluciones de Inteligencia Artificial · CERTUS
 
-Vas a entrenar en **Google Colab** tu propia red neuronal que decide si una opinión en español es **positiva o negativa**, la compararás con un **modelo de lenguaje preentrenado** (BERT), y desplegarás tu red en la nube con **Streamlit**.
+Vas a entrenar **en tu computador** una red neuronal que decide si una opinión en español es **positiva o negativa**, servirla con un **backend** (FastAPI), usarla desde un **frontend** (HTML), compartirla con **ngrok** y desplegarla en **Render**.
 
 ## Los capítulos
 
-| # | Capítulo | Tiempo | Qué logras |
-|---|---|---|---|
-| 0 | [Antes de empezar](guia/00_Antes_de_empezar.md) | 20 min | Entender cómo una red lee texto |
-| 1 | [Entrenar y comparar en Colab](guia/01_Entrenar_en_Colab.md) | 40-50 min | Tu red, la comparación con BERT y `opiniones.keras` |
-| 2 | [Crear el proyecto](guia/02_Crear_el_proyecto.md) | 30 min | Carpetas, librerías y prueba del modelo |
-| 3 | [La aplicación y la prueba en local](guia/03_Aplicacion_y_prueba_local.md) | 25 min | Página con Streamlit |
-| 4 | [Subir a GitHub y desplegar](guia/04_Subir_y_desplegar.md) | 30 min | Tu dirección en internet |
-| 5 | [Reto por grupos](guia/05_Reto_por_grupos.md) | tarea | Opiniones de tu tema |
-| 6 | [Problemas frecuentes](guia/06_Problemas_frecuentes.md) | consulta | Errores y soluciones |
+| # | Capítulo | Qué logras |
+|---|---|---|
+| 0 | [Antes de empezar](guia/00_Antes_de_empezar.md) | Entender cómo una red lee texto |
+| 1 | [Crear el proyecto](guia/01_Crear_el_proyecto.md) | Carpetas y entorno virtual |
+| 2 | [Entrenar en tu computador](guia/02_Entrenar_en_local.md) | `opiniones.keras` |
+| 3 | [Comparar con BERT](guia/03_Comparar_con_BERT.md) | Red propia frente a modelo preentrenado |
+| 4 | [El backend](guia/04_Backend.md) | API con FastAPI |
+| 5 | [El frontend y la prueba en local](guia/05_Frontend_y_prueba_local.md) | Página web conectada a la API |
+| 6 | [Compartir con ngrok](guia/06_Compartir_con_ngrok.md) | Dirección temporal |
+| 7 | [GitHub y Render](guia/07_GitHub_y_Render.md) | Dirección en internet |
+| 8 | [Reto por grupos](guia/08_Reto_por_grupos.md) | Tu propio tema |
+| 9 | [Problemas frecuentes](guia/09_Problemas_frecuentes.md) | Errores y soluciones |
 
-👉 [Abrir el cuaderno en Google Colab](https://colab.research.google.com/github/jeanpier22/Diseno-de-Soluciones-de-Inteligencia-Artificial/blob/main/Guias/Guia_Analizador_Opiniones/colab/Entrenar_Analizador_Opiniones_Colab.ipynb)
-
-## Qué hay en esta carpeta
+## El proyecto
 
 ```
-Guia_Analizador_Opiniones/
-├── README.md
-├── guia/              los capítulos
-├── colab/             el cuaderno de entrenamiento y comparación
-├── datos/             plantilla_opiniones.csv, para tus propias opiniones
-└── proyecto_final/    app.py, analizador.py, probar_modelo.py, requirements.txt y el modelo
+analizador-opiniones/
+├── entrenamiento/      se usa en tu PC para crear el modelo
+│   ├── entrenar.py
+│   ├── comparar_bert.py
+│   ├── plantilla_opiniones.csv
+│   └── requirements.txt
+├── backend/            la API
+│   ├── app/ (main.py, analizador.py)
+│   ├── modelo/opiniones.keras
+│   ├── probar_modelo.py
+│   └── requirements.txt
+└── frontend/
+    └── index.html      la página
 ```
 
-## Sobre los datos y el modelo incluido
+La carpeta `proyecto_final` trae todo, con un modelo ya entrenado.
 
-Se entrenó con reseñas de hoteles de [punta-cana-spanish-reviews](https://huggingface.co/datasets/beltrewilton/punta-cana-spanish-reviews), publicado en Hugging Face con licencia MIT para fines académicos. El cuaderno las descarga; no se copian en esta carpeta. En una prueba acertó el **94.7 %** de 656 reseñas que no vio al entrenar. Con otros temas o con frases cortas puede acertar bastante menos.
+## Sobre los datos
+
+Reseñas de hoteles de [punta-cana-spanish-reviews](https://huggingface.co/datasets/beltrewilton/punta-cana-spanish-reviews), publicado en Hugging Face con licencia MIT para fines académicos. El script las descarga; no se copian aquí.

@@ -1,26 +1,18 @@
-"""Carga el modelo y analiza una opinion. Lo usan app.py y probar_modelo.py."""
+"""Limpieza del texto y consulta a la red. Lo usan la API y el entrenamiento."""
 import re
-from pathlib import Path
-
-import keras
-import tensorflow as tf
-
-RUTA_MODELO = Path(__file__).parent / "modelo" / "opiniones.keras"
 
 
 def limpiar(texto: str) -> str:
-    """Deja el texto IGUAL que en el entrenamiento (la misma funcion del cuaderno)."""
+    """UNA sola funcion para entrenar y para predecir."""
     texto = str(texto).lower()
     texto = re.sub(r"[^a-záéíóúüñ0-9 ]+", " ", texto)  # quita signos y emojis
     return " ".join(texto.split())
 
 
-def cargar_modelo():
-    return keras.models.load_model(RUTA_MODELO)
-
-
 def analizar(modelo, texto: str) -> float:
     """Probabilidad (0 a 1) de que la opinion sea positiva."""
+    import tensorflow as tf
+
     lote = tf.constant([[limpiar(texto)]])
     return float(modelo.predict(lote, verbose=0)[0][0])
 

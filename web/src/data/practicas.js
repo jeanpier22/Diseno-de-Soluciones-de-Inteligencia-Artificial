@@ -777,38 +777,29 @@ export const MATERIAL_CLASE = [
   {
     id: 'guia-analizador-opiniones',
     titulo: 'Guía paso a paso · Analizador de opiniones',
-    subtitulo: 'Tu red neuronal para texto en español, comparada con BERT y desplegada en la nube',
+    subtitulo: 'Red neuronal para texto en español, entrenada en tu PC, con backend y frontend',
     estado: 'disponible',
     tipo: 'Guía',
-    extension: '7 capítulos + Colab',
+    extension: '10 capítulos',
     resumen:
-      'Guía para seguir sin ayuda de ninguna IA: entrenar en Google Colab una red neuronal propia que decide si una opinión en español es positiva o negativa, compararla con un modelo de lenguaje preentrenado (BERT), crear una página con Streamlit, subirla a GitHub y desplegarla en Streamlit Community Cloud. Cierra con un reto por grupos. Incluye el cuaderno y el proyecto final con un modelo ya entrenado.',
+      'Guía para seguir sin ayuda de ninguna IA: entrenar en tu propia computadora una red neuronal que decide si una opinión en español es positiva o negativa, compararla con un modelo de lenguaje preentrenado (BERT), servirla con un backend en FastAPI y usarla desde un frontend en HTML, en carpetas separadas. Se prueba en local, se comparte con ngrok y se despliega en Render. Cierra con un reto por grupos. Incluye el proyecto final con un modelo ya entrenado.',
     objetivos: [
-      'Convertir texto en números con un vocabulario y embeddings, y entrenar una red con Keras.',
+      'Convertir texto en números con un vocabulario y embeddings, y entrenar en local una red con Keras.',
       'Comparar una red propia con un modelo de lenguaje preentrenado en precisión, tiempo y tamaño.',
       'Identificar dónde falla un analizador de opiniones: negaciones, ironía, jerga y otros temas.',
-      'Crear una aplicación con Streamlit y desplegarla en la nube con una URL pública.',
+      'Separar el proyecto en entrenamiento, backend (FastAPI) y frontend (HTML), y publicarlo con ngrok y Render.',
     ],
-    temas: ['Redes neuronales', 'Texto', 'Embeddings', 'BERT', 'Streamlit', 'Despliegue'],
+    temas: ['Redes neuronales', 'Texto', 'Embeddings', 'BERT', 'FastAPI', 'Despliegue'],
     documento: null,
     descargas: [
       {
-        etiqueta: 'Abrir el cuaderno de entrenamiento en Colab',
-        detalle: 'Entrena tu red, compárala con BERT y descarga opiniones.keras',
-        archivo: `${COLAB}/Guias/Guia_Analizador_Opiniones/colab/Entrenar_Analizador_Opiniones_Colab.ipynb`,
-        tipo: 'COLAB',
-        peso: 'en línea',
-        externo: true,
-        destacado: true,
-      },
-      {
         etiqueta: 'Guía completa (.zip)',
         detalle:
-          'Los 7 capítulos en Markdown, el cuaderno, una plantilla para tus opiniones y el proyecto_final con un modelo ya entrenado. Empieza por el README.md',
+          'Los 10 capítulos en Markdown y el proyecto_final (entrenamiento, backend, frontend y modelo ya entrenado). Empieza por el README.md',
         archivo: 'material/guia-analizador-opiniones/Guia_Analizador_Opiniones.zip',
         nombre: 'Guia_Analizador_Opiniones.zip',
         tipo: 'ZIP',
-        peso: '4.9 MB',
+        peso: '5.0 MB',
         destacado: true,
       },
       {

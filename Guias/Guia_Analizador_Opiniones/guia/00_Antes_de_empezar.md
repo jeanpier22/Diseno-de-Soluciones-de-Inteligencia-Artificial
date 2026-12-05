@@ -1,33 +1,29 @@
 # Capítulo 0 · Antes de empezar
 
-## 0.1 · ¿Qué vamos a construir?
+## ¿Qué vamos a construir?
 
 ```
- reseñas ─► Google Colab ─► opiniones.keras ─► app.py ─► GitHub ─► Streamlit Community Cloud
-             (entrenar y comparar)
+ entrenamiento/entrenar.py ─► backend/modelo/opiniones.keras
+ navegador (frontend) ──► API (backend) ──► la red ──► positiva / negativa
 ```
 
-## 0.2 · ¿Cómo lee texto una red neuronal?
-
-Una red solo calcula con números.
+## ¿Cómo lee texto una red neuronal?
 
 | Paso | Ejemplo |
 |---|---|
 | 1. Limpiar | `¡La comida llegó FRÍA!` → `la comida llegó fría` |
 | 2. Vocabulario | cada palabra conocida tiene un número; la desconocida es `1` |
-| 3. Embedding | cada número pasa a ser una lista de 64 valores que la red aprende |
+| 3. Embedding | cada número pasa a ser 64 valores que la red aprende |
 | 4. Convolución | mira grupos de 3 palabras seguidas |
-| 5. Salida | un valor de 0 (negativa) a 1 (positiva) |
+| 5. Salida | de 0 (negativa) a 1 (positiva) |
 
-| Palabra | En simple |
-|---|---|
-| **Token** | Cada pedazo en que se parte el texto (aquí, una palabra) |
-| **Vocabulario** | Las palabras que la red conoce |
-| **Embedding** | La representación numérica de una palabra |
-| **Modelo de lenguaje preentrenado** | Red grande que ya aprendió de muchísimo texto (por ejemplo, BERT) |
+## Lo que necesitas
 
-## 0.3 · Lo que necesitas
+- **Python 3.12** (<https://www.python.org/downloads/>), marcando *Add python.exe to PATH*.
+- **Visual Studio Code** con la extensión Python.
+- Unos **5 GB libres** (TensorFlow y, para la comparación, PyTorch).
+- Cuentas de **ngrok**, **GitHub** y **Render** (para los últimos capítulos).
 
-Cuenta de Google (Colab), **Python 3.12** (marca *Add python.exe to PATH* al instalar), **Visual Studio Code**, cuenta de **GitHub** y acceso a <https://share.streamlit.io>.
+No hace falta tarjeta gráfica.
 
-👉 **Siguiente:** [Capítulo 1 · Entrenar y comparar en Colab](01_Entrenar_en_Colab.md)
+👉 **Siguiente:** [Capítulo 1](01_Crear_el_proyecto.md)
