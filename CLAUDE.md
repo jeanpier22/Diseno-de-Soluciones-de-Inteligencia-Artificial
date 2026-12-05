@@ -19,7 +19,7 @@ Más detalle de estructura en `README.md`.
 - `Sesion1/` — PDF, `links.txt` y `tokens.ipynb`
 - `Practicas/` — guía, cuaderno y dataset por práctica calificada (`Semana3y4`)
 - `Examen/` — datasets del examen y `generar.py`
-- `Guias/` — guías paso a paso: `Guia_Agente_LangChain`, `Guia_Despliegue_Paso_a_Paso`, `Guia_Red_Neuronal_Imagenes`
+- `Guias/` — guías paso a paso: `Guia_Agente_LangChain`, `Guia_Despliegue_Paso_a_Paso`, `Guia_Red_Neuronal_Imagenes`, `Guia_Clasificador_Residuos`
 - `Proyectos/` — `Proyecto_API_Modelo`
 - `web/` — sitio React + Tailwind (Vite); archivos servidos en `web/public/material/` y `web/public/practicas/`
 - `_Docente/` — solo docente, no se versiona
@@ -40,8 +40,10 @@ Desarrollo local: `cd web && npm install && npm run dev`.
 - Guías: despliegue paso a paso, agente/chatbot LangChain (solo local y ngrok), primera red neuronal (CNN de dígitos, FastAPI, lienzo web).
 - Portada de la web organizada por sesiones, prácticas, guías y recursos.
 - Presentación de estudio `Presentaciones/Redes_Neuronales_y_CNN.pptx` (54 diapositivas): teoría de redes neuronales y CNN con 8 ejemplos de cálculo resueltos, 8 ejercicios con respuestas y el puente a la guía de la CNN de dígitos. Publicada en la web como material `redes-neuronales` (PDF + PPTX).
+- Guía clasificador de residuos (`Guias/Guia_Clasificador_Residuos`, material `guia-clasificador-residuos`): transfer learning con MobileNetV2, Streamlit, GitHub y Streamlit Community Cloud, reto por grupos. Modelo incluido entrenado con TrashNet (papel, plástico, vidrio; 89 % en prueba).
 
 ## Historial
 
+- 2026-12-05: nueva guía del clasificador de residuos. Probada en local; falta verificar el cuaderno en Colab y un despliegue real en Streamlit Community Cloud.
 - 2026-11-30: diapositivas Redes_Neuronales_y_CNN (54: incluye 10 diapositivas de lectura con texto explicativo de cada concepto y 2 sobre funciones de activación) con ejemplos de cálculo; guía de despliegue en la nube de la CNN sigue pendiente (la guía llega hasta ngrok).
 - 2026-11-30: se crea este CLAUDE.md (estado resumido a partir de los commits hasta `b201743`).
